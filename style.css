@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@keyframes day_night {
+  0% {
+    background-color: rgb(161, 222, 237);
+  }
+
+  50% {
+    background-color: rgb(212, 179, 103);
+  }
+
+  100% {
+    background-color: black;
+  }
+}
+
+body {
+  animation: day_night 10s linear 0s infinite alternate;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.sea {
+  width: 100vw;
+  position: absolute;
+  bottom: 0;
+  height: 600px;
+  object-fit: cover;
+  z-index: 1;
+}
+
+@keyframes ship_move {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(900px);
+  }
+}
+
+.ship {
+  height: 300px;
+  width: 300px;
+  object-fit: contain;
+  position: absolute;
+  bottom: 150px;
+  left: 0;
+  animation: ship_move 15s ease 0s infinite alternate;
+  z-index: 2;
+}
+
+@keyframes sun {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(1700px);
+  }
+}
+
+.sun {
+  height: 300px;
+  width: 300px;
+  object-fit: contain;
+  position: absolute;
+  top: -260px;
+  left: 550px;
+  animation: sun 20s linear 0s infinite normal;
+}
+
+@keyframes air_balloon_move {
+  from{
+    transform: translateY(0)
+  }
+  to{
+    transform: translateY(-200px)
+  }
+}
+
+.air_balloon {
+  height: 150px;
+  width: 150px;
+  object-fit: contain;
+  position: absolute;
+  top: 180px;
+  left: 100px;
+  animation: air_balloon_move 10s ease-in 0s infinite alternate;
+}
+
+.lighthouse {
+  position: absolute;
+  bottom: 211px;
+  right: 100px;
+  height: 150px;
+  width: 150px;
+  object-fit: contain;
+}
+
+@keyframes beam {
+  from {
+    transform: rotateY(0deg)
+  }
+
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.beam {
+  position: absolute;
+  bottom: 85px;
+  right: -75px;
+  height: 500px;
+  object-fit: contain;
+  animation: beam 10s linear 0s infinite alternate;
+}
